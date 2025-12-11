@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Calificación</title>
+</head>
+<body>
+    <h1>Registrar Nueva Calificación</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <p>
+            <label>Asignatura:</label>
+            {{ form.Asignatura }}
+        </p>
+        <p>
+            <label>Nota Obtenida:</label>
+            {{ form.Nota_Obtenida }}
+        </p>
+        <p>
+            <label>Fecha Evaluación:</label>
+            {{ form.Fecha_Evaluacion }}
+        </p>
+        <p>
+            <label>Seleccionar Estudiante:</label>
+            {{ form.Estudiante }}
+            
+            <a href="/calificaciones/nuevo-estudiante/" style="margin-left: 10px; text-decoration: none;">
+                <button type="button">👤 + Crear Nuevo Estudiante</button>
+            </a>
+        </p>
+        
+        <button type="submit" style="margin-top: 20px;">Guardar Calificación</button>
+    </form>
+    
+    <br>
+    <a href="/calificaciones/">Volver al listado</a>
+</body>
+</html>

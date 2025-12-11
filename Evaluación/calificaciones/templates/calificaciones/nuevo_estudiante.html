@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Nuevo Estudiante</title>
+</head>
+<body>
+    <h2>👤 Registrar Nuevo Estudiante</h2>
+    <p>Ingresa los datos para dar de alta al estudiante en el sistema.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Registrar Estudiante</button>
+    </form>
+    
+    <br>
+    <a href="/calificaciones/registro/">Cancelar y volver</a>
+</body>
+</html>

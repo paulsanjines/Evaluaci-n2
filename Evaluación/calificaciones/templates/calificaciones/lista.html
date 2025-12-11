@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Calificaciones</title>
+</head>
+<body>
+    <h1>Listado de Calificaciones</h1>
+    
+    <a href="/calificaciones/registro/">
+        <button>+ Registrar Nueva Calificación</button>
+    </a>
+    
+    <hr>
+    
+    <ul>
+        {% for c in calificaciones %}
+            <li>
+                <strong>{{ c.Asignatura }}</strong> - Nota: {{ c.Nota_Obtenida }}
+                <br>
+                Estudiante: {{ c.Estudiante.nombre }} {{ c.Estudiante.apellido }} 
+                | Fecha: {{ c.Fecha_Evaluacion }}
+            </li>
+            <hr>
+        {% empty %}
+            <p>No hay calificaciones registradas aún.</p>
+        {% endfor %}
+    </ul>
+</body>
+</html>
